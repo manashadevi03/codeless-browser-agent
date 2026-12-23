@@ -1,0 +1,13 @@
+{
+  "name": "codeless-browser-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An AI agent that runs browser tests written in plain English",
+  "scripts": {
+    "agent": "node --env-file-if-exists=.env src/run.js",
+    "demo": "node demo-app/server.js",
+    "test": "node --test tests/agent.test.js"
+  },
+  "engines": { "node": ">=22.9" },
+  "dependencies": { "playwright": "^1.55.0" }
+}
