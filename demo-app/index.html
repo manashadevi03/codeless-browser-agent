@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo account</title>
+<style>body{font:16px/1.5 system-ui;max-width:420px;margin:40px auto;padding:0 16px}label,button,input{display:block;margin:8px 0;font:inherit}[hidden]{display:none}</style>
+</head>
+<body>
+<h1>Demo account</h1>
+<form id="login">
+  <label>Username <input name="user" autocomplete="off"></label>
+  <label>Password <input name="pass" type="password"></label>
+  <button>Log in</button>
+  <p role="alert" id="msg"></p>
+</form>
+<section id="home" hidden>
+  <h2>Welcome, demo</h2>
+  <button id="out">Log out</button>
+</section>
+<script>
+const BUGS = __BUGS__;
+const $ = (s) => document.querySelector(s);
+let wrong = 0;
+$('#login').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const { user, pass } = e.target.elements;
+  const locked = wrong >= 3 && !BUGS;
+  if (locked) $('#msg').textContent = 'Account locked. Try again later.';
+  else if (!user.value || !pass.value) $('#msg').textContent = 'Enter a username and password';
+  else if (user.value === 'demo' && pass.value === 'demo123') { $('#login').hidden = true; $('#home').hidden = false; }
+  else {
+    wrong++;
+    $('#msg').textContent = wrong >= 3 && !BUGS ? 'Account locked. Try again later.' : 'Wrong username or password';
+  }
+  pass.value = '';
+});
+$('#out').onclick = () => { $('#home').hidden = true; $('#login').hidden = false; $('#msg').textContent = 'You are logged out'; };
+</script>
+</body>
+</html>
