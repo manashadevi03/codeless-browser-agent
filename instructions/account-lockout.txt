@@ -1,0 +1,7 @@
+Test: Account locks after 3 wrong passwords
+
+Steps:
+- Log in as demo with an invalid password, 3 times
+
+Expect:
+- The page says the account is locked

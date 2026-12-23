@@ -1,0 +1,13 @@
+Test: A valid user can log in and out
+
+Steps:
+- Log in as demo with the password {{DEMO_PASSWORD}}
+
+Expect:
+- The page welcomes the user
+
+Steps:
+- Log out
+
+Expect:
+- The page says the user is logged out
